@@ -191,8 +191,12 @@ For draft text, stop without commits or GitHub writes. Otherwise:
    `gh-stack` and check every description. Use draft status when agreed.
 6. Read back URL, repo, base, head SHA, draft status and body. Resolve uncertain
    writes by reading state before retrying.
-7. Follow required CI for the published head, base and trigger. Missing, pending
-   or skipped checks are not passes. If unable to wait, report remaining work.
+7. Check CI for the published head once. Report passed, failed, pending and
+   skipped checks. Missing, pending or skipped checks are not passes. Do not
+   poll. Wait only when the user or a calling task skill asks you to follow CI.
+   Then run one blocking command, such as
+   `gh pr checks <nr> --watch --fail-fast`. If it reports no checks yet, wait
+   briefly and run it once more.
 
 On CI failure, read the error and establish relevance. Fix only as Handle findings allows.
 Follow core evidence and shared fix-round limits, including pre-publication rounds.
