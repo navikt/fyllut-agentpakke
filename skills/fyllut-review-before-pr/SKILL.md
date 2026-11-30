@@ -42,7 +42,7 @@ app-starting tests; user flows need relevant integration or E2E tests.
 Documentation needs content and link checks, not an unjustified full app suite.
 
 Load `security-review` for executable code, configuration, dependencies, CI,
-deployment, auth, access or personal data, except small follow-ups below.
+deployment, auth, access or personal data, except small changes below.
 For other changes, record a secrets and personal-data content check. Reuse
 sufficient evidence under the core rules. Report gaps, preserve the security
 report format and load specialists only for affected areas.
@@ -60,11 +60,11 @@ read the diff, relevant untracked files and surrounding code, then return
 findings and limits. Forbid edits, publishing, model reselection and scope
 expansion. Validate findings under core rules before presenting them.
 
-## Scale review for follow-up changes
+## Scale review
 
-Assess all follow-up commits since the last review together, not individually.
-State review level and reason. When unsure,
-choose the broader level.
+Scale first deliveries and follow-ups. For follow-ups, assess all commits
+since the last review together, not individually. State review level and
+reason. When unsure, choose the broader level.
 
 - **Small.** A few-line fix that does not change observable
   behavior, such as a rename, test or text correction, or tested refactor.
@@ -82,7 +82,8 @@ choose the broader level.
 
 ## Return readiness, not approval
 
-Load `klarsprak` and `fyllut-unslop`. Report briefly in chat in the agreed
+Load `fyllut-unslop`. The chat report is not published text, so `klarsprak`
+is not required. Report briefly in chat in the agreed
 language, not in a file or GitHub comment:
 
 - Count confirmed findings and questions with evidence, or state no concrete
@@ -95,7 +96,7 @@ language, not in a file or GitHub comment:
   Confirmed rød findings mean `Needs fixes`; rød questions mean
   `Needs clarification`. Gul findings do not block; list them for the PR body.
 
-`Ready for PR` requires checks, independent review or permitted small-follow-up
+`Ready for PR` requires checks, independent review or permitted small-change
 self-review, and no open rød findings. Missing required review or material
 verification means `Needs clarification`; name the gaps. Readiness is not merge
 or deploy approval. Users may explicitly request a draft PR showing the limits.
