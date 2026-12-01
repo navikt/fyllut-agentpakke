@@ -10,6 +10,7 @@ check runtime labels or Nais manifests for variants and apps not listed here.
 | --- | --- | --- |
 | `skjemautfylling`, `skjemautfylling-preprod`, `skjemautfylling-preprod-alt`, `skjemautfylling-delingslenke` | `skjemadigitalisering` | FyllUt frontend/server variants. Match the service to the tested URL. |
 | `fyllut-ettersending` | `skjemadigitalisering` | Ettersending entry point. |
+| `skjemabygging-proxy` | `skjemadigitalisering` | Runs in `dev-fss` and `prod-fss`. Forwards `/foersteside` to `foerstesidegenerator` in `teamdokumenthandtering`, and sends traces from `dev-fss` to `tempo.dev-gcp`. |
 | `send-inn-frontend` | `team-soknad` | Send inn entry point. |
 | `innsending-api` | `team-soknad` | Submission state, attachments, sending, and archiving feedback. |
 | `soknadsmottaker` | `team-soknad` | Receives submissions and publishes to Kafka. |
@@ -43,6 +44,7 @@ telemetry or configuration rather than assuming it shares our namespace.
 | Joark | Document archiving through `soknadsarkiverer`. |
 | Kafka | Submission messages, processing events, and archiving feedback. |
 | PDF conversion, Cloud SQL, document storage | Upload, conversion, persistence, and attachment handling. |
+| Foerstesidegenerator | Cover page generation in `teamdokumenthandtering` through `skjemabygging-proxy`. |
 | Skjemabygger and `forms-api` | Form configuration and publishing. This is a separate flow from submitting a completed form. |
 
 ## Metric starting points
@@ -52,6 +54,7 @@ telemetry or configuration rather than assuming it shares our namespace.
 | API submissions and operations | `innsendingapi_submissions_total`, often with `visningstype`; `innsendingapi_number_of_operations_total`, `innsendingapi_number_of_errors_total`. |
 | API archiving checks | `innsendingapi_applications_absent_in_archive`, `innsendingapi_archiving_of_applications_failed`, `innsendingapi_applications_not_sent_in`. |
 | Archiverer work and Joark | `soknadinnsending_gauge_tasks`, `soknadinnsending_gauge_tasks_given_up_on`, `soknadinnsending_latency_joark_operations`. |
+| `skjemabygging-proxy` | `http_request_duration_seconds_*` from `/internal/prometheus` with `path`, `method`, and `status_code`, alongside OpenTelemetry `http_server_duration_milliseconds_*`, `http_client_duration_milliseconds_*`, and `http_client_request_duration_seconds_*`. |
 
 Confirm metric types and labels before interpreting values. HTTP telemetry may
 use Micrometer's `http_server_requests_seconds_*` or OpenTelemetry's
