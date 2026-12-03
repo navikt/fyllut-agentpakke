@@ -24,6 +24,10 @@ om det, og følg brukerens ønsker om forklaringsnivå.
   en spesiell måte, ikke for trivielle endringer. Skriv kodekommentarer bare
   når en løsning ser uforklarlig ut, men har en god grunn. Kommentaren skal
   hindre at noen endrer koden ved et uhell uten å kjenne bakgrunnen.
+- Oppdater `README.md` bare med viktig prosjektinformasjon, som oppsett,
+  drift eller endringer som krever at brukere gjør noe. Ikke dokumenter
+  enkeltfunksjoner eller implementasjonsdetaljer i `README.md` bare fordi
+  koden er endret.
 
 ## Tekst
 
