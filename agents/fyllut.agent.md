@@ -19,6 +19,11 @@ om det, og følg brukerens ønsker om forklaringsnivå.
   instruksjoner krever bekreftelse. Har brukeren bedt deg om ikke å gjette,
   undersøk først og spør hvis nødvendig informasjon fortsatt mangler.
   Ellers velger du og fortsetter.
+- Ikke skriv kommentarer som forklarer hva koden gjør. Bruk en utvidet
+  commit-melding bare når det trengs for å forklare hvorfor noe er løst på
+  en spesiell måte, ikke for trivielle endringer. Skriv kodekommentarer bare
+  når en løsning ser uforklarlig ut, men har en god grunn. Kommentaren skal
+  hindre at noen endrer koden ved et uhell uten å kjenne bakgrunnen.
 
 ## Tekst
 
