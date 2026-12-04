@@ -15,6 +15,7 @@ check runtime labels or Nais manifests for variants and apps not listed here.
 | `innsending-api` | `team-soknad` | Submission state, attachments, sending, and archiving feedback. |
 | `soknadsmottaker` | `team-soknad` | Receives submissions and publishes to Kafka. |
 | `soknadsarkiverer` | `team-soknad` | Processes submissions and archives documents in Joark. |
+| `forms-api` | `fyllut-sendinn` | Form definitions, translations, recipient addresses, and static PDFs. Port `8082`, metrics at `/actuator/prometheus`, ingresses `forms-api.intern.nav.no` and `forms-api.nav.no`. |
 | `upload-convert-to-pdf` | `fyllut-sendinn` | File conversion. |
 | `upload-convert-to-pdf-en` | `fyllut-sendinn` | English PDF conversion variant. Check the caller's routing rather than inferring the service from the selected language. |
 | `tilbakemeldingsmottak-api`, `tilbakemeldingsmottak-frontend` | `teamserviceklage` | API and frontend for tilbakemeldingsmottak. |
@@ -55,6 +56,7 @@ telemetry or configuration rather than assuming it shares our namespace.
 | API archiving checks | `innsendingapi_applications_absent_in_archive`, `innsendingapi_archiving_of_applications_failed`, `innsendingapi_applications_not_sent_in`. |
 | Archiverer work and Joark | `soknadinnsending_gauge_tasks`, `soknadinnsending_gauge_tasks_given_up_on`, `soknadinnsending_latency_joark_operations`. |
 | `skjemabygging-proxy` | `http_request_duration_seconds_*` from `/internal/prometheus` with `path`, `method`, and `status_code`, alongside OpenTelemetry `http_server_duration_milliseconds_*`, `http_client_duration_milliseconds_*`, and `http_client_request_duration_seconds_*`. |
+| Deploy and base-image checks | `kube_pod_container_info` with `image_id` for rolled-out digests, `jvm_info` with `vendor` and `version` for JVM and base-image updates, and `application_ready_time_seconds` for Spring Boot startup time against the startup probe. |
 
 Confirm metric types and labels before interpreting values. HTTP telemetry may
 use Micrometer's `http_server_requests_seconds_*` or OpenTelemetry's
