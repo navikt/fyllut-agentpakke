@@ -14,12 +14,13 @@ and `fyllut-unslop` before writing the card text.
 ## Audience and content
 
 - Write in Norwegian Bokmål unless the user asks for English.
-- Explain what happens today, what we want to achieve, and the benefit for users
-  or the team.
+- Explain what happens today and what we want to achieve. Include a `Gevinst`
+  section only when the benefit adds information. Omit `Gevinst` when the
+  benefit is trivial or repeats what the title already states.
 - Use plain language. Omit class names, code lines, file paths, and internal
   implementation jargon.
-- End the description with a short, non-technical `Definition of done` (one or
-  two sentences).
+- End the description with a short, non-technical `DoD:` section (one or two
+  sentences).
 - Add a `GitHub-issue` link only when a relevant issue exists. Omit the line if
   there is no issue.
 - Never include secrets, personal data, or private identifiers.
@@ -50,7 +51,7 @@ Kort forklaring på nytten for brukere eller teamet.
 GitHub-issue:
 https://github.com/navikt/<repo>/issues/<nummer>
 
-Definition of done:
+DoD:
 Én kort, ikke-teknisk setning som beskriver når oppgaven er ferdig.
 ```
 
