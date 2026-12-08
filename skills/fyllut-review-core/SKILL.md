@@ -104,9 +104,11 @@ Cite verification evidence for consequence and confidence. Green CI does not
 exclude defects. Missing tests for a changed contract or an unverified path to
 production can warrant rød or gul sone when consumers or configuration establish
 a concrete failure scenario, even without a reproduced bug. Separate confirmed
-missing checks from questions about equivalent coverage. Report remaining
-limits even without findings. Return findings, coverage and limits to the
-caller. Keep required security reports, not a second generic review report.
+missing checks from questions about equivalent coverage. Do not ask for a new
+test when an existing flow or integration test covers the change, or when
+adding an assertion to an existing test is enough. Report remaining limits even
+without findings. Return findings, coverage and limits to the caller. Keep
+required security reports, not a second generic review report.
 
 ## Privacy in every output
 

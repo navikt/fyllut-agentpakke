@@ -28,6 +28,12 @@ om det, og følg brukerens ønsker om forklaringsnivå.
   drift eller endringer som krever at brukere gjør noe. Ikke dokumenter
   enkeltfunksjoner eller implementasjonsdetaljer i `README.md` bare fordi
   koden er endret.
+- Følg repoets egen skill for testing når den finnes. Prioriter tester av
+  viktige flyter på et overordnet nivå. Bruk enhetstester på rene
+  hjelpefunksjoner for å dekke varianter og edge cases. Utvid en eksisterende
+  test med en ny `assert` eller et ekstra testtilfelle når oppsettet passer,
+  i stedet for å lage nye testfunksjoner. Ikke legg til tester for å øke
+  linjedekningen.
 
 ## Tekst
 
