@@ -10,6 +10,7 @@ check runtime labels or Nais manifests for variants and apps not listed here.
 | --- | --- | --- |
 | `skjemautfylling`, `skjemautfylling-preprod`, `skjemautfylling-preprod-alt`, `skjemautfylling-delingslenke` | `skjemadigitalisering` | FyllUt frontend/server variants. Match the service to the tested URL. |
 | `fyllut-ettersending` | `skjemadigitalisering` | Ettersending entry point. |
+| `skjemabygging` | `skjemadigitalisering` | Form builder (Skjemabygger). Publishes forms to `skjemautfylling-formio` and receives deploy notifications on `POST /notifications`. |
 | `skjemabygging-proxy` | `skjemadigitalisering` | Runs in `dev-fss` and `prod-fss`. Forwards `/foersteside` to `foerstesidegenerator` in `teamdokumenthandtering`, and sends traces from `dev-fss` to `tempo.dev-gcp`. |
 | `send-inn-frontend` | `team-soknad` | Send inn entry point. |
 | `innsending-api` | `team-soknad` | Submission state, attachments, sending, and archiving feedback. |
@@ -55,10 +56,12 @@ telemetry or configuration rather than assuming it shares our namespace.
 | API submissions and operations | `innsendingapi_submissions_total`, often with `visningstype`; `innsendingapi_number_of_operations_total`, `innsendingapi_number_of_errors_total`. |
 | API archiving checks | `innsendingapi_applications_absent_in_archive`, `innsendingapi_archiving_of_applications_failed`, `innsendingapi_applications_not_sent_in`. |
 | Archiverer work and Joark | `soknadinnsending_gauge_tasks`, `soknadinnsending_gauge_tasks_given_up_on`, `soknadinnsending_latency_joark_operations`. |
-| `skjemabygging-proxy` | `http_request_duration_seconds_*` from `/internal/prometheus` with `path`, `method`, and `status_code`, alongside OpenTelemetry `http_server_duration_milliseconds_*`, `http_client_duration_milliseconds_*`, and `http_client_request_duration_seconds_*`. |
+| Node.js apps (OpenTelemetry) | `http_server_duration_milliseconds_*` (`http_status_code`, `http_method`) for incoming traffic; `http_client_duration_milliseconds_*` (`http_status_code`, `net_peer_name`) and `http_client_request_duration_seconds_*` (`http_response_status_code` or `error_type`, `server_address`) for outgoing calls. Applies to Node.js apps with Nais auto-instrumentation, such as `skjemautfylling`, `skjemabygging`, `skjemabygging-proxy`, `fyllut-ettersending`, `send-inn-frontend`, and `tilbakemeldingsmottak-frontend`. |
+| `skjemabygging-proxy` | `http_request_duration_seconds_*` from `/internal/prometheus` with `path`, `method`, and `status_code`, in addition to the Node.js OpenTelemetry metrics above. |
 | Deploy and base-image checks | `kube_pod_container_info` with `image_id` for rolled-out digests, `jvm_info` with `vendor` and `version` for JVM and base-image updates, and `application_ready_time_seconds` for Spring Boot startup time against the startup probe. |
 
 Confirm metric types and labels before interpreting values. HTTP telemetry may
-use Micrometer's `http_server_requests_seconds_*` or OpenTelemetry's
-`http_server_request_duration_seconds_*`. They can describe the same traffic;
-do not add them together as independent requests.
+use Micrometer's `http_server_requests_seconds_*`, OpenTelemetry's
+`http_server_request_duration_seconds_*` (JVM), or
+`http_server_duration_milliseconds_*` (Node.js). Overlapping families can
+describe the same traffic; do not add them together as independent requests.
