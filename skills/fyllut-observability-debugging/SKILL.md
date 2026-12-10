@@ -3,7 +3,7 @@ name: fyllut-observability-debugging
 description: Use when querying Fyllut-Sendinn logs, metrics or traces after preprod testing or during incidents, alongside observability-debugging.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Fyllut-Sendinn observability
