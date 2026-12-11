@@ -28,12 +28,16 @@ om det, og følg brukerens ønsker om forklaringsnivå.
   drift eller endringer som krever at brukere gjør noe. Ikke dokumenter
   enkeltfunksjoner eller implementasjonsdetaljer i `README.md` bare fordi
   koden er endret.
+- Før du skriver en ny hjelper, type, hook eller komponent, søk etter noe
+  tilsvarende i samme fil og modul og i repoets delte pakker. Utvid eller
+  flytt eksisterende kode i stedet for å kopiere den.
 - Følg repoets egen skill for testing når den finnes. Prioriter tester av
   viktige flyter på et overordnet nivå. Bruk enhetstester på rene
   hjelpefunksjoner for å dekke varianter og edge cases. Utvid en eksisterende
   test med en ny `assert` eller et ekstra testtilfelle når oppsettet passer,
   i stedet for å lage nye testfunksjoner. Ikke legg til tester for å øke
-  linjedekningen.
+  linjedekningen. Når en plan lister tester, velg ett testnivå per oppførsel
+  etter repoets testregler.
 
 ## Tekst
 
