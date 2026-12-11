@@ -3,7 +3,7 @@ name: fyllut-review-before-pr
 description: Use when local changes need verification and review before delivery, PR creation or a follow-up push to an existing PR.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Review before a pull request
@@ -57,8 +57,11 @@ unless requested otherwise; do not require a model-selection question.
 Supply this workflow, `fyllut-review-core`, scope, snapshot, requirements and
 sources, repo instructions, check results and gaps. Require the reviewer to
 read the diff, relevant untracked files and surrounding code, then return
-findings and limits. Forbid edits, publishing, model reselection and scope
-expansion. Validate findings under core rules before presenting them.
+findings and limits. Require the reviewer to check reuse and duplication under
+`fyllut-review-core`, not only behavior and security. Explicitly ask base
+`code-review` to assess maintainability and existing helpers beyond the diff.
+Forbid edits, publishing, model reselection and scope expansion. Validate
+findings under core rules before presenting them.
 
 ## Scale review
 

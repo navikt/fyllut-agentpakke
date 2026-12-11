@@ -3,7 +3,7 @@ name: fyllut-review-core
 description: Use when fyllut-review-before-pr, fyllut-pr-review or fyllut-create-pr calls for shared review criteria. Not an entry point.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Shared review criteria
@@ -137,6 +137,13 @@ Look for unnecessary abstractions, duplication and out-of-scope behavior.
 Prefer simpler code, then enforceable checks. If legacy code makes that
 disproportionate, suggest short repository rules or a skill, not broad
 refactoring or unrelated rules. Preferences alone are not bug findings.
+
+Check that new code reuses existing helpers instead of re-implementing them.
+Search the same file and module, then relevant shared packages such as
+`shared-domain`, `shared-backend` and `shared-frontend` where present.
+`shared-components` is legacy and is not a reuse target. Report a re-implemented
+helper as a finding with the existing helper's path. When the existing helper
+almost fits, prefer extending it over copying its logic.
 
 Assess risk separately from severity. High-risk changes can need human review
 without confirmed defects; risk alone is not a defect.
