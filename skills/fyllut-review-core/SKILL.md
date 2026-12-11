@@ -145,6 +145,15 @@ Search the same file and module, then relevant shared packages such as
 helper as a finding with the existing helper's path. When the existing helper
 almost fits, prefer extending it over copying its logic.
 
+When a change adds a flow that another app already has, such as Sendinn next
+to Fyllut, compare it with the existing flow. Check components, hooks, config
+delivery, error pages and tests. Report a new pattern where an existing one
+fits, with the existing path.
+
+Map every new or changed unit test against the end-to-end tests in the same
+change. Report a behavior that is checked at two levels, and name the level
+that should own it under the repository's testing guidance.
+
 Assess risk separately from severity. High-risk changes can need human review
 without confirmed defects; risk alone is not a defect.
 

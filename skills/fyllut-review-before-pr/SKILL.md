@@ -57,9 +57,10 @@ unless requested otherwise; do not require a model-selection question.
 Supply this workflow, `fyllut-review-core`, scope, snapshot, requirements and
 sources, repo instructions, check results and gaps. Require the reviewer to
 read the diff, relevant untracked files and surrounding code, then return
-findings and limits. Require the reviewer to check reuse and duplication under
-`fyllut-review-core`, not only behavior and security. Explicitly ask base
-`code-review` to assess maintainability and existing helpers beyond the diff.
+findings and limits. Require the reviewer to check reuse, patterns from
+equivalent flows and duplicated test coverage under `fyllut-review-core`, not
+only behavior and security. Explicitly ask base `code-review` to assess
+maintainability and existing code beyond the diff.
 Forbid edits, publishing, model reselection and scope expansion. Validate
 findings under core rules before presenting them.
 
