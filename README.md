@@ -36,7 +36,7 @@ Noen skills må du be om ved navn.
 | --- | --- | --- |
 | Undersøke en hendelse i prod eller preprod | [`fyllut-investigate-incident`](skills/fyllut-investigate-incident/SKILL.md) | Skiller funn fra hypoteser uten å endre noe i miljøet. |
 | Sjekke loggene etter å ha testet en endring i dev | [`fyllut-observability-debugging`](skills/fyllut-observability-debugging/SKILL.md) | Finner riktig Fyllut-Sendinn-app og søker i logger, metrikker og spor. |
-| Spesifisere en endring | [`fyllut-sendinn-specification`](skills/fyllut-sendinn-specification/SKILL.md) | Skriver en funksjonell spesifikasjon sammen med deg og oppretter én GitHub-issue. |
+| Planlegge en oppgave | [`fyllut-task-planner`](skills/fyllut-task-planner/SKILL.md) | Finner beslutningene oppgaven krever, avklarer dem med deg og lister det som står åpent. Resultatet er en funksjonell spesifikasjon, som regel i én GitHub-issue. |
 | Rette en bug | [`fyllut-bug-triage-and-fix`](skills/fyllut-bug-triage-and-fix/SKILL.md) | Finner årsaken, tester rettelsen og oppretter en PR. |
 | Samle avhengighetsoppgraderinger | [`fyllut-dependency-upgrade-stack`](skills/fyllut-dependency-upgrade-stack/SKILL.md) | Tester oppgraderingene i en PR-stack og erstatter bot-PR-ene som stacken dekker. |
 
@@ -87,7 +87,7 @@ nav-pilot --client opencode --persona fyllut
 nav-pilot --client pi --persona fyllut
 ```
 
-Be eksplisitt om `/fyllut-sendinn-specification` for å lage en spesifikasjon,
+Be eksplisitt om `/fyllut-task-planner` for å planlegge en oppgave,
 eller `/fyllut-dependency-upgrade-stack` for å samle avhengighetsoppgraderinger.
 Et repos egen pakkekilde kan overstyre brukerens standard. Legg til
 `--source navikt/fyllut-agentpakke` ved oppstart for å velge teamets pakke.

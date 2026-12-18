@@ -1,17 +1,19 @@
 ---
-name: fyllut-sendinn-specification
-description: Use when a human explicitly invokes /fyllut-sendinn-specification to specify the behavior of a change, an epic or one slice of an epic before it is built.
+name: fyllut-task-planner
+description: Use when a human explicitly invokes /fyllut-task-planner to find and settle the decisions a change, an epic or one slice of an epic needs before it is built.
 disable-model-invocation: true
 license: MIT
 metadata:
   version: "1.0.0"
 ---
 
-# Fyllut-Sendinn specification
+# Fyllut task planner
 
-Write a functional specification together with the user, usually published
-as one GitHub issue. The specification says what the product must do and why. It does
-not say how to build it.
+Plan a task together with the user before anyone builds it. Find the
+decisions the task needs, settle them with the user, and record the ones
+that are still open. The result is a functional specification, usually
+published as one GitHub issue. The specification says what the product must
+do and why. It does not say how to build it.
 
 Write for developers, designers and functional architects. The issue must work
 whether a person or an agent implements it, in a frontend or a backend
