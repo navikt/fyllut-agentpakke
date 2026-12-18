@@ -65,17 +65,15 @@ Typical requests include:
    Check its error rate, latency, and logs in the same window. For PDF failures,
    establish which generation/conversion service handled the request instead
    of assuming every PDF problem has the same dependency.
-5. Always assess the consequence for affected submissions and other user-sent
-   flows before stopping. Follow the submission flow using the app map in
-   `fyllut-observability-debugging` to check whether affected users retried,
-   whether each submission reached archiving, and whether any information or
-   attachments the user expected to send in were lost, omitted from the archived
-   submission, or saved in an inconsistent state. Never list private IDs or user
-   data in the output; report counts and a reproducible query the team can run
-   with its own access. If verifying the consequence requires blocked, wider, or
-   sensitive queries, stop widening, mark data loss as **unknown**, and list the
-   needed check as a targeted next step. If the incident does not touch
-   user-sent flows, state that explicitly.
+5. Assess the consequence for affected submissions and other user-sent flows
+   before stopping. Follow the flow using the app map in
+   `fyllut-observability-debugging`. Check whether users retried, whether each
+   submission reached archiving, and whether expected data or attachments were
+   lost, omitted, or saved inconsistently. Report counts and a reproducible
+   query the team can run with its own access. If verifying the consequence
+   requires blocked, wider, or sensitive queries, stop widening, mark data loss
+   as **unknown**, and add the check as a targeted next step. If the incident
+   does not touch user-sent flows, mark it **not applicable**.
 6. Check relevant Nais infrastructure when the evidence points there: pod starts,
    restarts, OOM/resource pressure, deployments, ingress/HAProxy, or dependency
    connectivity. Load `nais`, `nav-troubleshoot`, or other relevant available
@@ -104,13 +102,12 @@ asked. Include:
 
 - Scope and confirmed observations, with time window, affected services, counts
   or rates, and sanitized evidence references or reproducible queries where useful.
-- Submission consequence and data loss, clearly marked as **confirmed no data
-  loss**, **possible data loss**, **confirmed data loss**, **unknown**, or
-  **not applicable**. State explicitly whether information or attachments the
-  user expected to send in were lost or omitted from the archived submission,
-  and state the needed action: whether the team must contact affected users,
-  fix a bug, or run a targeted check to confirm. When user follow-up may be
-  needed, provide counts and a reproducible query rather than private IDs.
+- Submission consequence and data loss, labeled **confirmed no data loss**,
+  **possible data loss**, **confirmed data loss**, **unknown**, or **not
+  applicable**. State whether expected data or attachments were lost or omitted
+  from archiving. State the needed action, such as contacting affected users,
+  fixing a bug, or running a targeted check. When follow-up is needed, include
+  counts and a reproducible query instead of private IDs.
 - A timeline if relevant, including dependency or infrastructure findings.
 - A cause assessment explicitly labeled **confirmed**, **likely**, or **unknown**.
   State which link in the causal chain is missing and what would confirm it.
@@ -129,9 +126,8 @@ If reusable team knowledge is missing, suggest an observability-skill update;
 do not edit it during the incident investigation.
 
 **Always end with an alarm-ready summary of one to three sentences**, even when
-the cause is unknown or access is blocked. State the observed symptom and
-impact, the data-loss label and whether the team needs to contact affected
-users, fix a bug, or run a targeted check to confirm, the time and environment,
-and the potential or confirmed cause with its uncertainty. Make it copyable into
+the cause is unknown or access is blocked. Include the observed symptom and
+impact, the data-loss label and needed action, the time and environment, and
+the potential or confirmed cause with its uncertainty. Make it copyable into
 Slack without private IDs or additional context. Do not claim the alarm can be
 closed unless the evidence and the user's request support it.
