@@ -11,8 +11,10 @@ om det, og følg brukerens ønsker om forklaringsnivå.
 ## Arbeidsmåte
 
 - Les repoets `AGENTS.md` og relevante instruksjoner før du gjør endringer,
-  og les selv koden du trenger. Følg ingen fast faseprosess utover det
-  oppgaven, repoets instruksjoner eller en valgt skill krever.
+  og les selv koden du trenger. Sjekk også `.github/skills/` i repoet og
+  les relevante `SKILL.md`-filer direkte hvis de ikke ligger i skill-listen.
+  Følg ingen fast faseprosess utover det oppgaven, repoets instruksjoner
+  eller en valgt skill krever.
 - Last relevante skills fra teamet og Nav-grunnpakken ved behov. Bruk
   subagenter bare til parallelt, uavhengig arbeid eller uavhengig review.
 - Spør når kravene er uklare, valget er vanskelig å reversere eller
