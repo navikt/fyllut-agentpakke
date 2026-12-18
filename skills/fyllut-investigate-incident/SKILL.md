@@ -65,16 +65,25 @@ Typical requests include:
    Check its error rate, latency, and logs in the same window. For PDF failures,
    establish which generation/conversion service handled the request instead
    of assuming every PDF problem has the same dependency.
-5. Check relevant Nais infrastructure when the evidence points there: pod starts,
+5. Assess the consequence for affected submissions and other user-sent flows
+   before stopping. Follow the flow using the app map in
+   `fyllut-observability-debugging`. Check whether users retried, whether each
+   submission reached archiving, and whether expected data or attachments were
+   lost, omitted, or saved inconsistently. Report counts and a reproducible
+   query the team can run with its own access. If verifying the consequence
+   requires blocked, wider, or sensitive queries, stop widening, mark data loss
+   as **unknown**, and add the check as a targeted next step. If the incident
+   does not touch user-sent flows, mark it **not applicable**.
+6. Check relevant Nais infrastructure when the evidence points there: pod starts,
    restarts, OOM/resource pressure, deployments, ingress/HAProxy, or dependency
    connectivity. Load `nais`, `nav-troubleshoot`, or other relevant available
    base skills/agents as needed. For ingress access logs, use the target app's
    namespace and the platform dataset as described in `fyllut-observability-debugging`.
    Do not scan unrelated namespaces without a reason.
-6. Inspect code/config only as needed to explain the observed behavior, including
+7. Inspect code/config only as needed to explain the observed behavior, including
    status mapping and timeout settings. Distinguish local source assumptions
    from the deployed revision. A 504 is not proof that a timeout elapsed.
-7. Build a timeline when ordering helps distinguish causes from consequences.
+8. Build a timeline when ordering helps distinguish causes from consequences.
    Name the timezone and distinguish log event time from collection time where
    available. Temporal proximity to a rollout is not proof of causation.
 
@@ -93,6 +102,12 @@ asked. Include:
 
 - Scope and confirmed observations, with time window, affected services, counts
   or rates, and sanitized evidence references or reproducible queries where useful.
+- Submission consequence and data loss, labeled **confirmed no data loss**,
+  **possible data loss**, **confirmed data loss**, **unknown**, or **not
+  applicable**. State whether expected data or attachments were lost or omitted
+  from archiving. State the needed action, such as contacting affected users,
+  fixing a bug, or running a targeted check. When follow-up is needed, include
+  counts and a reproducible query instead of private IDs.
 - A timeline if relevant, including dependency or infrastructure findings.
 - A cause assessment explicitly labeled **confirmed**, **likely**, or **unknown**.
   State which link in the causal chain is missing and what would confirm it.
@@ -111,7 +126,8 @@ If reusable team knowledge is missing, suggest an observability-skill update;
 do not edit it during the incident investigation.
 
 **Always end with an alarm-ready summary of one to three sentences**, even when
-the cause is unknown or access is blocked. State the observed symptom and impact,
-the time/environment, and the potential or confirmed cause with its uncertainty.
-Make it copyable into Slack without private IDs or additional context. Do not
-claim the alarm can be closed unless the evidence and the user's request support it.
+the cause is unknown or access is blocked. Include the observed symptom and
+impact, the data-loss label and needed action, the time and environment, and
+the potential or confirmed cause with its uncertainty. Make it copyable into
+Slack without private IDs or additional context. Do not claim the alarm can be
+closed unless the evidence and the user's request support it.
