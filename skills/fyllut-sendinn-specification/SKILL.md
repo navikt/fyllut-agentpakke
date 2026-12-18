@@ -72,7 +72,8 @@ question in the conversation and wait for the answer.
 *Recommendation: <choice and reason>*
 ```
 
-Number the questions continuously across rounds.
+Number the questions continuously across rounds. Ask in the language the user
+writes in, and translate the labels in the templates.
 
 Use this format for the summary:
 
@@ -128,7 +129,11 @@ a user, rule or situation is missing.
 
 ## Write the specification
 
-Load `fyllut-unslop` before you write. Write in English.
+Write the specification in the language the user has used in the session.
+When the user mixes languages, use the language of most of the user's
+messages. Translate the headings and labels in the structure below into that
+language as well. In Norwegian, load `klarsprak` and apply it first. Always
+load `fyllut-unslop` before you write.
 
 Keep the specification focused on this task:
 
