@@ -52,7 +52,8 @@ create issue".
 ## Interview
 
 1. Summarize the problem, the affected users, the outcome and the boundary.
-   Ask the user to correct the summary.
+   Present the summary as your interpretation of the prompt and your
+   research, not as settled facts, and ask the user to correct it.
 2. Ask the remaining questions in rounds. A round holds every open decision
    that does not depend on another open decision. When the user has answered
    the whole round, ask the questions those answers unlocked.
@@ -73,10 +74,22 @@ question in the conversation and wait for the answer.
 
 Number the questions continuously across rounds.
 
-Show the context and recommendation once and the question once. When the
-question tool has a separate question text, put the question only there and
-not in the context as well. When it has a short header or label, use it only
-for `Round <n> · Q<n>`.
+Use this format for the summary:
+
+```md
+**My understanding of the request**
+
+<Problem, affected users, outcome and boundary as short bullets.>
+
+This is my interpretation of the prompt and what I found. Anything to correct?
+```
+
+Put everything the user needs to answer inside the question: the summary,
+the facts, the context and the recommendation. With a question tool, write
+all of it in the question text and none of it in the message before the call.
+Some clients, such as OpenCode, do not show that message until the user has
+answered. Show each part once. When the tool has a short header or label, use
+it only for `Round <n> · Q<n>`, or `Summary` for the summary.
 
 Keep confirmation questions short, such as "Anything to correct?" or
 "Anything missing?". Do not tell the user what to type. A blank answer means
