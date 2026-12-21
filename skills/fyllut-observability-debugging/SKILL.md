@@ -3,7 +3,7 @@ name: fyllut-observability-debugging
 description: Use when querying Fyllut-Sendinn logs, metrics or traces after preprod testing or during incidents, alongside observability-debugging.
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Fyllut-Sendinn observability
@@ -31,19 +31,26 @@ against the selected environment when they differ from the map.
 Keep the investigation read-only unless the user requests a separate change.
 Keep personal data, raw payloads, and correlation IDs out of shared output.
 
-## Ingress and HAProxy in FSS
+## Ingress and HAProxy
 
-In `prod-fss`, ingress logs were found in Loki's **platform dataset**:
+In `prod-fss` and `prod` (GCP), ingress logs are in Loki's **platform dataset**:
 use `--org nais`, not the application default `tenant`. Access logs use
 `service_name="nais-ingress"` and **the target application's namespace** in
-`service_namespace`, even though the ingress controller runs in `nais-system`.
-Controller lifecycle and reload logs use `service_namespace="nais-system"`.
-Verify these labels in other environments rather than assuming the same layout.
+`service_namespace`, even though the ingress controller, such as
+`loadbalancer-haproxy-external-kubernetes-ingress` for external traffic in GCP,
+runs in `nais-system`. Controller lifecycle and reload logs use
+`service_namespace="nais-system"`. Kubernetes events such as probe failures and
+pod restarts are also in `--org nais` under `service_name="kube-events"`, with
+`service_namespace="nais-system"` for ingress pods and the target application's
+namespace for application pods. Verify these labels in other environments, such
+as `dev`, rather than assuming the same layout.
 
-For example, find access logs for Foerstesidegenerator with this selector:
+For example, find access logs for Foerstesidegenerator in `prod-fss` or
+`forms-api.nav.no` in `prod` (GCP):
 
 ```logql
 {k8s_cluster_name="prod-fss",service_name="nais-ingress",service_namespace="teamdokumenthandtering"} |= "foerstesidegenerator"
+{k8s_cluster_name="prod",service_name="nais-ingress",service_namespace="fyllut-sendinn"} |= "forms-api.nav.no"
 ```
 
 Pass the selector to `obs-query.sh loki` with `--org nais`, an explicit
